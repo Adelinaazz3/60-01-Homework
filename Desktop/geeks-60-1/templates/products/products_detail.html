@@ -1,0 +1,79 @@
+{% load static %}
+
+{% include '../header.html' %}
+
+<link rel="stylesheet" href="{% static 'styles/style.css' %}">
+
+  
+
+   <div class="product-detail">
+
+    <h1 class="product-title">{{ products_id.name_products }}</h1>
+
+    <div class="product-media">
+        <img src="{{ products_id.image.url }}" alt="{{ products_id.name_products }}">
+    </div>
+
+    <p class="product-description">
+        {{ products_id.description }}
+    </p>
+
+    <div class="add-to-basket">
+    <form action="{% url 'add_to_basket' products_id.id %}" method="post">
+        {% csrf_token %}
+        
+        <input type="text" name="full_name" placeholder="ФИО" required><br><br>
+        <input type="text" name="phone" placeholder="Телефон" required><br><br>
+        <input type="text" name="address" placeholder="Адрес" required><br><br>
+        <input type="number" name="quantity" min="1" value="1"><br><br>
+
+        <button type="submit">🛒 Добавить в корзину</button>
+    </form>
+</div>
+
+
+    <div class="product-meta">
+        <span class="product-category">
+            Категория: {{ products_id.type_products }}
+        </span>
+        <data class="product-date">
+            {{ products_id.created_at }}
+        </data>
+    </div>
+
+</div>
+
+<!-- COMMENTS -->
+<div class="comments-section">
+
+    <h3 class="comments-title">Отзывы</h3>
+
+    {% if products_id.review.all %}
+        <ul class="comments-list">
+            {% for i in products_id.review.all %}
+            <li class="comment-card">
+
+                <p class="comment-rating">
+                    Оценка:
+                    <span class="comment-stars">{{ i.marks }} ⭐</span>
+                </p>
+
+                <p class="comment-text">
+                    {{ i.text }}
+                </p>
+
+                <p class="comment-date">
+                    {{ i.created_at }}
+                </p>
+
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="no-comments">Нет отзывов</p>
+    {% endif %}
+
+</div>
+
+
+{% include '../footer.html' %}
